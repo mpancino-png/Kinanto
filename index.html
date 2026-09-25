@@ -39,6 +39,7 @@
         body { font-family: var(--font-sans); background-color: var(--color-bg); color: var(--color-text); line-height: 1.5; padding-bottom: calc(85px + env(safe-area-inset-bottom)); overscroll-behavior-y: contain; }
         .app-container { width: 100%; max-width: 600px; margin: 0 auto; background-color: var(--color-bg); min-height: 100vh; display: flex; flex-direction: column; }
 
+        /* Splash and Offline */
         #app-splash { position: fixed; inset: 0; background-color: var(--color-bg); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s ease; opacity: 1; pointer-events: auto; }
         #app-splash.hidden { opacity: 0; transform: scale(1.05); pointer-events: none; }
         .splash-spinner { margin-top: 30px; display: inline-block; width: 28px; height: 28px; border: 3px solid rgba(23, 139, 117, 0.15); border-top-color: var(--color-primary); border-radius: 50%; animation: spin 1s linear infinite; }
@@ -47,44 +48,61 @@
         #offline-banner { position: fixed; top: 0; left: 50%; transform: translateX(-50%) translateY(-100%); width: 100%; max-width: 600px; background-color: var(--color-secondary); color: #ffffff; text-align: center; padding: 12px 16px; font-size: 13px; font-weight: 700; z-index: 2500; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
         #offline-banner.show { transform: translateX(-50%) translateY(0); }
 
+        /* --- STREAMING_CHUNK:Styling Hero and Weather Marquee... --- */
         .hero { position: relative; width: 100%; height: 180px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; background-color: var(--color-bg); }
         .hero-logo-img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 1; cursor: pointer; }
         .lang-selector { position: absolute; top: 10px; right: 12px; z-index: 100; display: flex; gap: 5px; align-items: center; }
         .lang-btn { background-color: rgba(255, 255, 255, 0.6); backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.8); color: var(--color-primary); font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 30px; cursor: pointer; transition: var(--transition); white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         .lang-btn.active { background-color: #ffffff; color: var(--color-primary); border-color: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transform: scale(1.05); }
 
+        .weather-marquee-container { background-color: #ffffff; border-bottom: 1px solid var(--color-border); overflow: hidden; position: relative; white-space: nowrap; padding: 8px 0; font-size: 13px; font-weight: 700; color: var(--color-primary); display: none; }
+        .weather-marquee-container.show { display: block; }
+        .weather-marquee { display: inline-block; animation: marquee 25s linear infinite; padding-left: 100%; }
+        .weather-marquee-content { display: inline-flex; gap: 40px; align-items: center; }
+        .weather-item { display: inline-flex; align-items: center; gap: 6px; }
+        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+        /* Admin Visitor Counter */
+        .admin-counter-banner { background-color: #222624; color: #ffffff; text-align: center; font-size: 13px; font-weight: 700; padding: 10px; margin: 15px 20px 0 20px; border-radius: 12px; display: none; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .admin-counter-banner.show { display: flex; }
+
+        /* Views */
         .spa-view { display: none; opacity: 0; transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         .spa-view.active-view { display: block; opacity: 1; }
 
+        /* --- STREAMING_CHUNK:Styling Dashboard UI... --- */
         .dashboard-welcome { padding: 24px 20px 8px 20px; text-align: center; }
         .dashboard-welcome h2 { font-family: var(--font-serif); font-size: 26px; font-weight: 700; color: var(--color-primary); margin-bottom: 6px; }
         .dashboard-welcome p { font-size: 16px; color: var(--color-text-muted); line-height: 1.6; }
         .dashboard-actions { padding: 10px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .dashboard-action-btn { background-color: var(--color-accent); border: 1.5px solid rgba(23, 139, 117, 0.2); color: var(--color-primary); text-decoration: none; padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 12.5px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); box-shadow: var(--shadow-sm); cursor: pointer; text-align: center; user-select: none; }
+        .dashboard-action-btn { background-color: var(--color-accent); border: 1.5px solid rgba(23, 139, 117, 0.2); color: var(--color-primary); text-decoration: none; padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 12.5px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); box-shadow: var(--shadow-sm); cursor: pointer; text-align: center; user-select: none; -webkit-user-select: none; }
         .dashboard-action-btn:active { transform: scale(0.97); background-color: #d8ece8; }
         .dashboard-action-btn.save-app { background-color: #ffffff; border-color: var(--color-border); color: var(--color-secondary); }
         .dashboard-action-btn.save-app:active { background-color: #fff8f5; }
         .dashboard-action-btn svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
-        
         .dashboard-section-header { font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--color-primary); padding: 16px 20px 4px 20px; }
+        
         .dashboard-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 10px 20px 20px 20px; }
-        .category-card { background-color: var(--color-card); border: 1.5px solid var(--color-border); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm); transition: var(--transition); cursor: pointer; min-height: 115px; user-select: none; }
+        .category-card { background-color: var(--color-card); border: 1.5px solid var(--color-border); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm); transition: var(--transition); cursor: pointer; min-height: 115px; user-select: none; -webkit-user-select: none; }
         .category-card:active { transform: scale(0.96); border-color: var(--color-primary); }
         .category-card.span-2 { grid-column: span 2; flex-direction: row; align-items: center; min-height: 85px; }
         .category-card-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
-        
         .hero-retreat-card { background-color: var(--color-accent); border: 1.5px solid rgba(23, 139, 117, 0.2); box-shadow: 0 4px 12px rgba(23, 139, 117, 0.1); }
         .hero-retreat-card .category-card-title { color: var(--color-primary); font-size: 16px; font-weight: 800; }
         .hero-retreat-card .category-card-count { color: var(--color-primary); font-weight: 600; opacity: 0.85; }
         .hero-retreat-card .category-card-icon { background-color: #ffffff; color: var(--color-primary); box-shadow: 0 2px 6px rgba(23, 139, 117, 0.1); }
         
+        .servizi-dash-card { background-color: #e0f2f1; border: 1.5px solid rgba(0, 137, 123, 0.2); box-shadow: 0 4px 12px rgba(0, 137, 123, 0.1); }
+        .servizi-dash-card .category-card-title { color: #00695c; font-size: 16px; font-weight: 800; }
+        .servizi-dash-card .category-card-count { color: #00695c; font-weight: 600; opacity: 0.85; }
+        .servizi-dash-card .category-card-icon { background-color: #ffffff; color: #00897b; box-shadow: 0 2px 6px rgba(0, 137, 123, 0.1); }
+
         .icon-bg-mare { background-color: #e3f2fd; color: #1e88e5; }
         .icon-bg-borghi { background-color: #fff8e1; color: #f57f17; }
         .icon-bg-ristorazione { background-color: #fff3e0; color: var(--color-secondary); }
         .icon-bg-eventi { background-color: #ede7f6; color: #5e35b1; }
-        .icon-bg-servizi { background-color: #e0f2f1; color: #00897b; }
         
-        .category-card-info { display: flex; flex-direction: column; }
+        .category-card-info { display: flex; flex-direction: column; flex: 1; }
         .category-card-title { font-family: var(--font-serif); font-size: 15px; font-weight: 700; color: var(--color-text); }
         .category-card-count { font-size: 14px; color: var(--color-text-muted); margin-top: 2px; }
         
@@ -97,16 +115,18 @@
         .fav-carousel-cat { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--color-secondary); font-weight: 800; }
         .favorites-empty-prompt { background-color: var(--color-card); border: 1px dashed var(--color-border); border-radius: 16px; padding: 20px; text-align: center; font-size: 12.5px; color: var(--color-text-muted); }
 
+        /* --- STREAMING_CHUNK:Styling Explore View and Sticky Filters... --- */
         .explore-top-nav { background-color: var(--color-bg); padding: 14px 20px 8px 20px; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid var(--color-border); position: sticky; top: 0; z-index: 150; justify-content: space-between; }
-        .back-home-btn { background-color: #ffffff; border: 1.5px solid var(--color-border); color: var(--color-primary); border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: var(--shadow-sm); transition: var(--transition); flex-shrink: 0; }
+        .back-home-btn { background-color: #ffffff; border: 1.5px solid var(--color-border); color: var(--color-primary); border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: var(--shadow-sm); transition: var(--transition); flex-shrink: 0; user-select: none; -webkit-user-select: none; }
         .back-home-btn:active { transform: scale(0.96); background-color: var(--color-accent); }
 
         .sticky-controls { background-color: var(--color-bg); padding: 12px 0; border-bottom: 1px solid var(--color-border); }
         .filter-tabs { display: flex; flex-wrap: nowrap; gap: 8px; padding: 0 20px 4px 20px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
         .filter-tabs::-webkit-scrollbar { display: none; }
-        .tab-btn { background-color: var(--color-card); border: 1px solid var(--color-border); padding: 8px 14px; border-radius: 30px; font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--color-text-muted); cursor: pointer; white-space: nowrap; transition: var(--transition); display: flex; align-items: center; gap: 5px; box-shadow: var(--shadow-sm); position: relative; flex-shrink: 0; }
+        .tab-btn { background-color: var(--color-card); border: 1px solid var(--color-border); padding: 8px 14px; border-radius: 30px; font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--color-text-muted); cursor: pointer; white-space: nowrap; transition: var(--transition); display: flex; align-items: center; gap: 5px; box-shadow: var(--shadow-sm); position: relative; flex-shrink: 0; user-select: none; -webkit-user-select: none; }
         .tab-btn.active { background-color: var(--color-primary); color: #ffffff; border-color: var(--color-primary); box-shadow: 0 4px 12px rgba(23, 139, 117, 0.2); }
 
+        /* --- STREAMING_CHUNK:Styling Cards Feed... --- */
         .cards-feed { padding: 16px 20px 30px 20px; display: flex; flex-direction: column; gap: 16px; }
         .card { background-color: var(--color-card); border: 1px solid var(--color-border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-sm); transition: var(--transition); position: relative; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
         .card:active { transform: scale(0.99); }
@@ -127,6 +147,7 @@
         
         .card-info { display: flex; flex-direction: column; gap: 6px; }
         .card-title { font-family: var(--font-serif); font-size: 19px; font-weight: 700; color: var(--color-text); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .card-title:hover { color: var(--color-primary); }
         .maps-indicator-icon { width: 14px; height: 14px; fill: var(--color-secondary); }
         .card-desc { font-size: 16px; color: var(--color-text-muted); line-height: 1.55; }
         .wifi-spec-box { background-color: var(--color-bg); border: 1px dashed var(--color-primary); border-radius: 12px; padding: 12px; margin-top: 4px; text-align: center; font-size: 16px; }
@@ -137,12 +158,15 @@
         .fav-btn.is-fav .fav-icon { fill: #e05d5d; stroke: #e05d5d; transform: scale(1.15); }
         
         .card-actions { display: flex; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
-        .action-btn { flex: 1; min-width: 100px; padding: 12px; border-radius: 12px; font-family: var(--font-sans); font-size: 13px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .action-btn { flex: 1; min-width: 100px; padding: 12px; border-radius: 12px; font-family: var(--font-sans); font-size: 13px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; justify-content: center; gap: 8px; user-select: none; -webkit-user-select: none; }
         .action-btn-primary { background-color: var(--color-primary); color: #ffffff; border: 1px solid var(--color-primary); }
+        .action-btn-primary:active { background-color: #0f6c5a; }
         .action-btn-secondary { background-color: #f1f7f5; color: var(--color-primary); border: 1px solid #d4e8e3; }
+        .action-btn-secondary:active { background-color: #e3f2ee; }
         .empty-state { display: none; text-align: center; padding: 40px 20px; color: var(--color-text-muted); }
         .empty-state svg { width: 60px; height: 60px; fill: var(--color-border); margin-bottom: 12px; }
 
+        /* --- STREAMING_CHUNK:Styling System Modals and Navigation... --- */
         .toast-notif { position: fixed; bottom: calc(90px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(100px); background-color: var(--color-text); color: #ffffff; padding: 10px 24px; border-radius: 30px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,0.25); z-index: 2000; opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .toast-notif.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -157,14 +181,16 @@
         .modal-body { font-size: 16px; line-height: 1.6; color: var(--color-text); display: flex; flex-direction: column; gap: 12px; }
         .instruction-box { background-color: var(--color-bg); border-radius: 14px; padding: 14px; border: 1px solid var(--color-border); }
 
-        .bottom-tab-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 600px; background-color: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px); border-top: 1px solid var(--color-border); padding: 10px 12px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: space-around; align-items: center; z-index: 1500; box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04); }
-        .bottom-tab-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--color-text-muted); cursor: pointer; transition: var(--transition); width: 20%; padding: 2px; }
+        .bottom-tab-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 600px; background-color: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--color-border); padding: 10px 12px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: space-around; align-items: center; z-index: 1500; box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04); }
+        .bottom-tab-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--color-text-muted); cursor: pointer; transition: var(--transition); width: 20%; padding: 2px; user-select: none; -webkit-user-select: none; }
         .bottom-tab-item svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; fill: none; transition: var(--transition); }
         .bottom-tab-item.active { color: var(--color-primary); }
         .bottom-tab-item.active svg { stroke: var(--color-primary); transform: scale(1.08); }
+        .bottom-tab-item.active.tab-fav { color: #e05d5d; }
+        .bottom-tab-item.active.tab-fav svg { stroke: #e05d5d; fill: #e05d5d; }
         .bottom-tab-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2px; }
 
-        .sheet-overlay { position: fixed; inset: 0; background-color: rgba(2, 2, 5, 0.4); backdrop-filter: blur(4px); z-index: 4000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; display: flex; align-items: flex-end; }
+        .sheet-overlay { position: fixed; inset: 0; background-color: rgba(2, 2, 5, 0.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 4000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; display: flex; align-items: flex-end; }
         .sheet-overlay.show { opacity: 1; pointer-events: auto; }
         .contact-sheet { background-color: #ffffff; border-radius: 24px 24px 0 0; width: 100%; max-width: 600px; margin: 0 auto; padding: 24px 20px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 32px rgba(23, 139, 117, 0.12); transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.15); display: flex; flex-direction: column; gap: 16px; }
         .sheet-overlay.show .contact-sheet { transform: translateY(0); }
@@ -172,34 +198,65 @@
         .sheet-header { text-align: center; }
         .sheet-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 4px; }
         .sheet-desc { font-size: 15.5px; color: var(--color-text-muted); line-height: 1.5; }
-        .sheet-btn { padding: 14px; border-radius: 16px; font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: var(--shadow-sm); }
+        .sheet-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+        .sheet-btn { padding: 14px; border-radius: 16px; font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; transition: var(--transition); box-shadow: var(--shadow-sm); }
         .sheet-btn.whatsapp { background-color: #25d366; color: #ffffff; }
+        .sheet-btn.whatsapp:active { background-color: #1ebe57; transform: scale(0.98); }
         .sheet-btn.phone { background-color: var(--color-primary); color: #ffffff; }
+        .sheet-btn.phone:active { background-color: #0f6c5a; transform: scale(0.98); }
+        .sheet-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
-        .review-trigger-btn { background: none; border: none; color: var(--color-primary); font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 4px 0; }
+        /* --- STREAMING_CHUNK:Styling Reviews and Staff Modules... --- */
+        .review-trigger-btn { background: none; border: none; color: var(--color-primary); font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 4px 0; width: fit-content; transition: var(--transition); }
+        .review-trigger-btn:active { transform: scale(0.97); color: var(--color-secondary); }
         .review-form-container { background-color: #FAF9F5; border: 1px solid var(--color-border); border-radius: 14px; padding: 14px; margin-top: 8px; display: none; flex-direction: column; gap: 10px; }
-        .star-rating { display: inline-flex; gap: 6px; font-size: 26px; color: var(--color-border); user-select: none; }
-        .star-btn { cursor: pointer; transition: transform 0.15s ease; }
+        .star-rating { display: inline-flex; gap: 6px; font-size: 26px; color: var(--color-border); user-select: none; margin-bottom: 2px; }
+        .star-btn { cursor: pointer; transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .star-btn:active { transform: scale(1.3); }
-        .review-textarea { width: 100%; height: 80px; border: 1.5px solid var(--color-border); border-radius: 10px; padding: 10px; font-family: var(--font-sans); font-size: 13px; outline: none; }
-        .review-name-input { width: 100%; border: 1.5px solid var(--color-border); border-radius: 10px; padding: 10px; font-family: var(--font-sans); font-size: 13px; outline: none; margin-bottom: 2px; }
+        .review-textarea { width: 100%; height: 80px; border: 1.5px solid var(--color-border); border-radius: 10px; padding: 10px; font-family: var(--font-sans); font-size: 13px; color: var(--color-text); resize: none; outline: none; transition: var(--transition); background-color: #ffffff; }
+        .review-textarea:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(23, 139, 117, 0.08); }
+        .review-name-input { width: 100%; border: 1.5px solid var(--color-border); border-radius: 10px; padding: 10px; font-family: var(--font-sans); font-size: 13px; color: var(--color-text); outline: none; transition: var(--transition); background-color: #ffffff; margin-bottom: 2px; }
+        .review-name-input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(23, 139, 117, 0.08); }
+        .review-form-actions { display: flex; gap: 8px; justify-content: flex-end; }
+        .review-submit-btn, .review-cancel-btn { padding: 8px 14px; font-size: 12px; font-weight: 700; border-radius: 10px; cursor: pointer; border: none; transition: var(--transition); }
+        .review-submit-btn { background-color: var(--color-primary); color: #ffffff; box-shadow: var(--shadow-sm); }
+        .review-submit-btn:active { background-color: #0f6c5a; transform: scale(0.97); }
+        .review-cancel-btn { background-color: #e5e5e0; color: var(--color-text-muted); }
+        .review-cancel-btn:active { background-color: #dcdcd7; transform: scale(0.97); }
         
         .user-review-display { background-color: #FAF9F5; border-left: 3px solid var(--color-secondary); padding: 10px 14px; border-radius: 0 14px 14px 0; font-size: 15px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-        .user-review-stars { color: var(--color-secondary); font-size: 15px; font-weight: 700; }
+        .user-review-header { display: flex; justify-content: space-between; align-items: center; }
+        .user-review-stars { color: var(--color-secondary); font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+        .user-review-actions { display: flex; gap: 12px; font-size: 11px; }
+        .user-review-action-link { color: var(--color-primary); cursor: pointer; font-weight: 700; transition: var(--transition); text-decoration: none; }
+        .user-review-action-link:hover { color: var(--color-secondary); }
+        .user-review-comment { font-style: italic; color: var(--color-text-muted); line-height: 1.45; }
         
+        .like-btn-action { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 20px; font-size: 12px; font-weight: 800; cursor: pointer; border: 1.5px solid transparent; transition: var(--transition); }
+        .like-btn-action:active { transform: scale(0.95); }
+        .like-btn-action.liked { color: var(--color-primary); background-color: var(--color-accent); border-color: var(--color-primary); }
+        .like-btn-action.unliked { color: var(--color-text-muted); background-color: #f1f3f2; border-color: transparent; }
+
         .staff-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 16px 20px; }
         .staff-card { background-color: var(--color-card); border: 1px solid var(--color-border); border-radius: 16px; padding: 20px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: var(--shadow-sm); }
-        .staff-photo { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; margin-bottom: 14px; border: 3px solid var(--color-accent); cursor: pointer; }
-        
-        .image-modal-overlay { position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); z-index: 6000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .staff-photo { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; margin-bottom: 14px; border: 3px solid var(--color-accent); background-color: var(--color-bg); box-shadow: 0 4px 12px rgba(23, 139, 117, 0.1); cursor: pointer; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .staff-photo:active { transform: scale(0.92); }
+        .staff-name { font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: var(--color-primary); margin-bottom: 4px; }
+        .staff-role { font-size: 10px; font-weight: 800; color: var(--color-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .staff-desc { font-size: 15.5px; color: var(--color-text-muted); line-height: 1.5; }
+
+        .image-modal-overlay { position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); z-index: 6000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; display: flex; align-items: center; justify-content: center; padding: 20px; }
         .image-modal-overlay.show { opacity: 1; pointer-events: auto; }
-        .image-modal-img { max-width: 100%; max-height: 80vh; border-radius: 16px; transform: scale(0.95); transition: transform 0.3s ease; object-fit: contain; }
+        .image-modal-img { max-width: 100%; max-height: 80vh; border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,0.6); transform: scale(0.95); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.15); object-fit: contain; }
         .image-modal-overlay.show .image-modal-img { transform: scale(1); }
-        .image-modal-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2); border: none; color: #ffffff; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .image-modal-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2); border: none; color: #ffffff; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+        .image-modal-close:active { background: rgba(255,255,255,0.4); transform: scale(0.90); }
+        .image-modal-close svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; }
     </style>
 </head>
 <body>
 
+    <!-- --- STREAMING_CHUNK:Building Native App Shell Elements... --- -->
     <div id="app-splash">
         <div style="text-align:center; transform: translateY(-20px);">
             <img src="logo.jpg" alt="Kinanto Logo" style="width: 90vw; max-width: 400px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); margin-bottom: 20px; display: none;" onload="this.style.display='inline-block';">
@@ -218,14 +275,14 @@
     <div id="confirmModal" class="modal-overlay" onclick="window.closeConfirmModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
             <div class="modal-header">
-                <h3 class="modal-title" style="color: #e05d5d;">Conferma Eliminazione</h3>
+                <h3 class="modal-title" style="color: #e05d5d;">Conferma Azione</h3>
                 <button class="modal-close" onclick="window.closeConfirmModal()"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
             </div>
             <div class="modal-body">
                 <p id="confirm-modal-text" style="font-size: 15px; color: var(--color-text);">Sei sicuro?</p>
                 <div style="display: flex; gap: 10px; margin-top: 10px;">
-                    <button style="flex: 1; padding: 12px; border-radius: 10px; font-weight: 700; background-color: #f1f3f2; color: var(--color-text-muted); border: none; cursor: pointer;" onclick="window.closeConfirmModal()">Annulla</button>
-                    <button id="confirm-modal-yes-btn" style="flex: 1; padding: 12px; border-radius: 10px; font-weight: 700; background-color: #e05d5d; color: white; border: none; cursor: pointer;">Elimina</button>
+                    <button class="review-cancel-btn" style="flex: 1; padding: 12px; font-size: 14px;" onclick="window.closeConfirmModal()">Annulla</button>
+                    <button id="confirm-modal-yes-btn" style="flex: 1; padding: 12px; border-radius: 10px; font-weight: 700; background-color: #e05d5d; color: white; border: none; cursor: pointer; font-size: 14px;">Conferma</button>
                 </div>
             </div>
         </div>
@@ -240,7 +297,7 @@
             <div class="modal-body">
                 <p id="admin-modal-desc" style="font-size: 15.5px; color: var(--color-text-muted); margin-bottom: 8px;">Inserisci il PIN per attivare i privilegi di moderazione e gestire le recensioni degli ospiti.</p>
                 <input type="password" id="admin-pin-input" class="review-name-input" placeholder="PIN Moderatore">
-                <button id="admin-modal-btn" style="width: 100%; margin-top: 10px; padding: 12px; font-size: 14px; background-color: var(--color-primary); color: white; border: none; border-radius: 10px; cursor: pointer;" onclick="window.verifyAdminPin()">Sblocca</button>
+                <button id="admin-modal-btn" class="review-submit-btn" style="width: 100%; margin-top: 10px; padding: 12px; font-size: 14px;" onclick="window.verifyAdminPin()">Sblocca</button>
             </div>
         </div>
     </div>
@@ -262,13 +319,13 @@
                 <button class="modal-close" onclick="window.closeExpModal()"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
             </div>
             <div class="modal-body" style="gap: 8px;">
-                <input type="text" id="exp-date" class="review-name-input" placeholder="Data o Periodo (es. 15 Agosto)">
+                <input type="text" id="exp-date" class="review-name-input" placeholder="Data o Periodo (es. 15 Agosto / Ogni Martedì)">
                 <input type="text" id="exp-title-it" class="review-name-input" placeholder="Titolo (Italiano)">
                 <textarea id="exp-desc-it" class="review-textarea" style="height: 60px;" placeholder="Descrizione (Italiano)"></textarea>
                 <div style="height: 1px; background: var(--color-border); margin: 4px 0;"></div>
                 <input type="text" id="exp-title-en" class="review-name-input" placeholder="Titolo (Inglese)">
                 <textarea id="exp-desc-en" class="review-textarea" style="height: 60px;" placeholder="Descrizione (Inglese)"></textarea>
-                <button style="width: 100%; margin-top: 6px; padding: 12px; font-size: 14px; background-color: var(--color-primary); color: white; border: none; border-radius: 10px; cursor: pointer;" onclick="window.saveExperience()">Salva nel Cloud</button>
+                <button class="review-submit-btn" style="width: 100%; margin-top: 6px; padding: 12px; font-size: 14px;" onclick="window.saveExperience()">Salva nel Cloud</button>
             </div>
         </div>
     </div>
@@ -288,13 +345,50 @@
                 <input type="url" id="resto-maps" class="review-name-input" placeholder="Link di Google Maps">
                 <textarea id="resto-desc-it" class="review-textarea" style="height: 60px;" placeholder="Descrizione (Italiano)"></textarea>
                 <textarea id="resto-desc-en" class="review-textarea" style="height: 60px;" placeholder="Descrizione (Inglese)"></textarea>
-                <button style="width: 100%; margin-top: 6px; padding: 12px; font-size: 14px; background-color: var(--color-primary); color: white; border: none; border-radius: 10px; cursor: pointer;" onclick="window.saveRestaurant()">Salva Ristorante</button>
+                
+                <div style="font-size: 11px; color: var(--color-text-muted); margin-top: 4px;">Icona predefinita: Piatto di Mare 🍤</div>
+                <button class="review-submit-btn" style="width: 100%; margin-top: 6px; padding: 12px; font-size: 14px;" onclick="window.saveRestaurant()">Salva Ristorante</button>
             </div>
         </div>
     </div>
 
+    <!-- Modal Invia Avviso Pop-up (Solo Admin) -->
+    <div id="adminMsgModal" class="modal-overlay" onclick="window.closeAdminMsgModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 class="modal-title" style="font-size: 16px;">📢 Invia Avviso Pop-up</h3>
+                <button class="modal-close" onclick="window.closeAdminMsgModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body" style="gap: 8px;">
+                <p style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 4px;">Il messaggio apparirà a schermo intero a tutti gli ospiti che aprono l'app e scadrà automaticamente dopo 24 ore.</p>
+                <textarea id="admin-msg-it" class="review-textarea" style="height: 80px;" placeholder="Testo dell'avviso (Italiano)"></textarea>
+                <textarea id="admin-msg-en" class="review-textarea" style="height: 80px;" placeholder="Testo dell'avviso (Inglese - Opzionale)"></textarea>
+                <div style="display: flex; gap: 10px; margin-top: 6px;">
+                    <button class="review-cancel-btn" style="flex: 1; padding: 12px; font-size: 12px;" onclick="window.deleteAnnouncement()">Rimuovi Attivo</button>
+                    <button class="review-submit-btn" style="flex: 1.5; padding: 12px; font-size: 13px;" onclick="window.saveAnnouncement()">Invia a Tutti</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ricezione Avviso (Per tutti gli utenti) -->
+    <div id="userMsgModal" class="modal-overlay" style="z-index: 9000;" onclick="window.closeUserMsgModal()">
+        <div class="modal-content" onclick="event.stopPropagation()" style="border: 2px solid var(--color-primary); box-shadow: 0 16px 40px rgba(23, 139, 117, 0.25);">
+            <div class="modal-header" style="border-bottom: none; justify-content: center; padding-bottom: 0;">
+                <h3 class="modal-title" id="user-msg-title" style="font-size: 20px; color: var(--color-primary); display: flex; align-items: center; gap: 8px;">📢 Avviso dalla Reception</h3>
+            </div>
+            <div class="modal-body" style="text-align: center; gap: 16px; padding-top: 8px;">
+                <p id="user-msg-text" style="font-size: 17px; font-weight: 600; color: var(--color-text); line-height: 1.5;"></p>
+                <button class="review-submit-btn" id="user-msg-btn" style="width: 100%; padding: 14px; font-size: 15px; border-radius: 12px; margin-top: 8px;" onclick="window.closeUserMsgModal()">Ho capito</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal per ingrandire le immagini (Lightbox) -->
     <div id="imageModal" class="image-modal-overlay" onclick="window.closeImageModal()">
-        <button class="image-modal-close" onclick="window.closeImageModal()"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+        <button class="image-modal-close" onclick="window.closeImageModal()" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
         <img id="image-modal-content" class="image-modal-img" src="" alt="Fullscreen Photo" onclick="event.stopPropagation()">
     </div>
 
@@ -306,9 +400,9 @@
                 <p class="sheet-desc" id="sheet-contact-desc">Siamo a tua completa disposizione per qualsiasi richiesta o necessità.</p>
             </div>
             <div class="sheet-buttons">
-                <a href="https://wa.me/393895285803" target="_blank" class="sheet-btn whatsapp" onclick="window.closeContactSheet()">
+                <a href="https://wa.me/393895285803?text=Salve%20reception%20Kinanto,%20avrei%20bisogno%20di%20assistenza" target="_blank" class="sheet-btn whatsapp" onclick="window.closeContactSheet()">
                     <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.41 2.13,11.5C2.13,13.3 2.5 15.03 3.39,16.83L2,22L5.67,20.55C7.03,21.36 8.7,21.75 10.36,21.75C16.5,21.75 21,17.3 21,12.5C21.05,6.41 16.5,2 12,2M12,3.5C16.14,3.5 19.5,6.53 19.5,9.5C19.5,12.86 16.1,16.5 12,16.5C10.74,16.5 9.47,16.13 8.35,15.47L8.09,15.31L5.9,16.17L6.47,14.07L6.29,13.79C5.55,12.63 5.13,11.17 5.13,9.5C5.13,6.53 8.5,3.5 12,3.5M9.13,7.62C8.94,7.62 8.63,7.7 8.39,7.93C8.15,8.16 7.5,8.79 7.5,10.05C7.5,11.3 8.42,12.53 8.55,12.71C8.68,12.88 10.33,15.53 12.87,16.63C15.03,17.55 15.47,17.37 15.94,17.33C16.41,17.29 17.47,16.73 17.69,16.1C17.91,15.47 17.91,14.93 17.84,14.82C17.78,14.71 17.62,14.65 17.39,14.54C17.15,14.43 15.97,13.84 15.75,13.76C15.53,13.68 15.37,13.64 15.21,13.88C15.05,14.12 14.58,14.68 14.44,14.84C14.3,15 14.16,15.03 13.92,14.91C13.69,14.8 12.94,14.55 12.06,13.9C11.37,13.29 10.91,12.53 10.78,12.3C10.65,12.07 10.77,11.95 10.88,11.84C10.98,11.74 11.1,11.59 11.21,11.46C11.32,11.33 11.36,11.23 11.44,11.07C11.5,10.91 11.47,10.78 11.42,10.67C11.37,10.56 10.92,9.45 10.73,9C10.54,8.56 10.35,8.62 10.21,8.62C10.08,8.62 9.92,8.61 9.77,8.61C9.61,8.61 9.36,8.67 9.13,7.62Z"/></svg>
-                    WhatsApp Chat
+                    <span id="sheet-btn-wa">WhatsApp Chat</span>
                 </a>
                 <a href="tel:+393895285803" class="sheet-btn phone" onclick="window.closeContactSheet()">
                     <svg viewBox="0 0 24 24"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg>
@@ -341,6 +435,7 @@
         </button>
     </div>
 
+    <!-- --- STREAMING_CHUNK:Building Views and Main App Body... --- -->
     <div class="app-container">
         <!-- HEADER -->
         <div class="hero" onclick="window.triggerAdminMode()">
@@ -353,10 +448,30 @@
 
         <!-- VIEW 1: DASHBOARD -->
         <div id="view-dashboard" class="spa-view active-view">
+            
+            <!-- Widget Meteo Dinamico a scorrimento -->
+            <div id="weather-marquee-container" class="weather-marquee-container">
+                <div class="weather-marquee" id="weather-ticker">
+                    <span style="opacity: 0.7;">Caricamento previsioni meteo Ispica...</span>
+                </div>
+            </div>
+
+            <!-- Banner Admin Contatore Ospiti e Avvisi -->
+            <div id="admin-counter-banner" class="admin-counter-banner" style="flex-wrap: wrap; flex-direction: column; align-items: center; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <svg style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    <span>Unici: <span id="admin-visitor-count">...</span> | Totali: <span id="admin-total-connections">...</span></span>
+                </div>
+                <button onclick="window.openAdminMsgModal()" style="width: 100%; background: #ffffff; color: var(--color-text); border: none; border-radius: 8px; padding: 8px; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; gap: 6px;">
+                    📢 Invia Avviso Pop-up (24h)
+                </button>
+            </div>
+
             <div class="dashboard-welcome">
                 <h2 id="db-welcome-title">La tua Guida Esclusiva</h2>
-                <p id="db-welcome-desc">Questa è una selezione esclusiva preparata direttamente dallo staff del Kinanto per i propri ospiti. Condividi la tua esperienza lasciando un commento e una classifica di gradimento utilizzando le stelline!</p>
+                <p id="db-welcome-desc">Questa è una selezione esclusiva preparata direttamente dallo staff del Kinanto per i propri ospiti, frutto di una continua verifica sul territorio. Condividi la tua esperienza lasciando un commento e una classifica di gradimento utilizzando le stelline!</p>
             </div>
+            
             <div class="dashboard-actions">
                 <button onclick="window.triggerSaveApp()" class="dashboard-action-btn save-app">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
@@ -369,14 +484,14 @@
             </div>
 
             <div style="padding: 16px 20px 0 20px;">
-                <div class="category-card span-2 hero-retreat-card" onclick="window.navigateToExplore('retreat')">
+                <div class="category-card span-2 hero-retreat-card icon-bg-retreat" onclick="window.navigateToExplore('retreat')">
                     <div class="category-card-icon">🌿</div>
                     <div class="category-card-info" style="flex: 1;">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div class="category-card-title" id="cat-title-retreat">Info & Servizi Kinanto</div>
                             <div class="category-card-count" id="cat-count-retreat" style="margin-top: 0;">5 info utili</div>
                         </div>
-                        <div id="cat-desc-retreat" style="font-size: 14px; color: var(--color-primary); margin-top: 4px; line-height: 1.4; opacity: 0.9;">
+                        <div id="cat-desc-retreat" style="font-size: 13.5px; color: var(--color-primary); margin-top: 4px; line-height: 1.4; opacity: 0.9;">
                             🔑 Wi-Fi • ☕ Colazione • 🏊‍♂️ Piscina • 🧺 Lavanderia • ♻️ Eco
                         </div>
                     </div>
@@ -413,15 +528,15 @@
                         <div class="category-card-count" id="cat-count-eventi">0 tradizioni</div>
                     </div>
                 </div>
-                <!-- Categoria Indirizzi Utili (ex Servizi) -->
-                <div class="category-card span-2" style="flex-direction: row; align-items: flex-start; padding: 16px;" onclick="window.navigateToExplore('servizi')">
-                    <div class="category-card-icon icon-bg-servizi">🛒</div>
-                    <div class="category-card-info" style="flex: 1; margin-left: 8px;">
+                <!-- Card per Indirizzi Utili (stile wide) -->
+                <div class="category-card span-2 servizi-dash-card" onclick="window.navigateToExplore('servizi')">
+                    <div class="category-card-icon">🛒</div>
+                    <div class="category-card-info" style="flex: 1;">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div class="category-card-title" id="cat-title-servizi">Indirizzi Utili</div>
                             <div class="category-card-count" id="cat-count-servizi" style="margin-top: 0;">0 attività</div>
                         </div>
-                        <div id="cat-desc-servizi-list" style="font-size: 13.5px; color: #00897b; margin-top: 6px; line-height: 1.4; opacity: 0.9;">
+                        <div id="cat-desc-servizi-list" style="font-size: 13.5px; color: #00695c; margin-top: 4px; line-height: 1.4; opacity: 0.9;">
                             🛒 Supermercato • ⚕️ Farmacia • 🩺 Medico • ⛽ Benzina • ✉️ Poste • 🏧 Bancomat
                         </div>
                     </div>
@@ -438,7 +553,9 @@
                     <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 16px;">
                         <tbody id="esperienze-table-body">
                             <tr>
-                                <td style="padding: 24px 20px; color: var(--color-text-muted); text-align: center; font-style: italic;" id="esperienze-empty-text">Nessuna esperienza inserita al momento.</td>
+                                <td style="padding: 24px 20px; color: var(--color-text-muted); text-align: center; font-style: italic;" id="esperienze-empty-text">
+                                    Nessuna esperienza inserita al momento.
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -447,7 +564,7 @@
 
             <!-- SEZIONE INSTAGRAM -->
             <div style="padding: 20px 20px 0 20px;">
-                <a href="https://www.instagram.com/kinantoecoretreat/" target="_blank" style="text-decoration: none; display: block; outline: none;">
+                <a href="https://www.instagram.com/kinantoecoretreat/" target="_blank" style="text-decoration: none; display: block; outline: none; -webkit-tap-highlight-color: transparent;">
                     <div class="category-card span-2" style="background: linear-gradient(135deg, #fdf4f4 0%, #ffffff 100%); border-color: #fce4e4; min-height: auto; padding: 16px; flex-direction: row; align-items: center;">
                         <div class="category-card-icon" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(220, 39, 67, 0.25);">
                             <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/></svg>
@@ -487,6 +604,7 @@
                 <h2 id="explore-top-title" style="font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--color-primary); margin: 0;">Esplora</h2>
             </div>
             <div class="sticky-controls">
+                <!-- Filtri Globali -->
                 <div class="filter-tabs" id="main-filter-tabs">
                     <button class="tab-btn active" id="tab-tutti" onclick="window.filterCategory('tutti', this)">✨ Tutti</button>
                     <button class="tab-btn" id="tab-retreat" onclick="window.filterCategory('retreat', this)">🌿 Info & Servizi Kinanto</button>
@@ -497,6 +615,7 @@
                     <button class="tab-btn" id="tab-servizi" onclick="window.filterCategory('servizi', this)">🛒 Indirizzi Utili</button>
                     <button class="tab-btn" id="tab-preferiti" onclick="window.filterCategory('preferiti', this)">❤️ Preferiti</button>
                 </div>
+                <!-- Filtri Sotto-menu Info Kinanto -->
                 <div class="filter-tabs" id="retreat-filter-tabs" style="display: none;">
                     <button class="tab-btn" id="subtab-wifi" onclick="window.scrollToCard('wifi')">🔑 Wi-Fi</button>
                     <button class="tab-btn" id="subtab-breakfast" onclick="window.scrollToCard('breakfast')">☕ Colazione</button>
@@ -504,7 +623,7 @@
                     <button class="tab-btn" id="subtab-laundry" onclick="window.scrollToCard('laundry')">🧺 Lavanderia</button>
                     <button class="tab-btn" id="subtab-eco" onclick="window.scrollToCard('ecology')">♻️ Eco</button>
                 </div>
-                <!-- Sotto-menu per Indirizzi Utili -->
+                <!-- Filtri Sotto-menu Indirizzi Utili -->
                 <div class="filter-tabs" id="servizi-filter-tabs" style="display: none;">
                     <button class="tab-btn" id="subtab-supermercato" onclick="window.scrollToCard('conad-ispica')">🛒 Supermercato</button>
                     <button class="tab-btn" id="subtab-farmacia" onclick="window.scrollToCard('farmacia-ispica')">⚕️ Farmacia</button>
@@ -516,15 +635,10 @@
             </div>
             
             <div id="admin-resto-controls" style="display: none; padding: 16px 20px 0 20px; text-align: right;">
-                <button onclick="window.openRestoModal()" style="background: var(--color-secondary); color: white; border: none; padding: 8px 16px; border-radius: 12px; font-size: 12px; font-weight: bold; cursor: pointer; box-shadow: var(--shadow-sm); text-transform: uppercase;">+ Nuovo Ristorante</button>
+                <button onclick="window.openRestoModal()" style="background: var(--color-secondary); color: white; border: none; padding: 8px 16px; border-radius: 12px; font-size: 12px; font-weight: bold; cursor: pointer; box-shadow: var(--shadow-sm); text-transform: uppercase; letter-spacing: 0.5px;">+ Nuovo Ristorante</button>
             </div>
             
             <div class="cards-feed" id="cardsFeed"></div>
-            
-            <div class="empty-state" id="emptyState">
-                <svg viewBox="0 0 24 24"><path d="M15.5,14H14.71L14.44,13.73C15.41,12.59 16,11.11 16,9.5A6.5,6.5 0 0,0 9.5,3A6.5,6.5 0 0,0 3,9.5A6.5,6.5 0 0,0 9.5,16C11.11,16 12.59,15.41 13.73,14.44L14.44,14.71V15.5L19.5,20.5L21,19L15.5,14M9.5,14C7,14 5,12 5,9.5C5,7 7,5 9.5,5C12,5 14,7 14,9.5C14,12 12,14 9.5,14Z" /></svg>
-                <p id="emptyStateText">Nessun luogo trovato corrispondente ai criteri inseriti.</p>
-            </div>
         </div>
 
         <!-- VIEW 3: GUEST REVIEWS AGGREGATED LIST -->
@@ -555,11 +669,20 @@
             <div class="dashboard-welcome">
                 <p id="staff-intro-desc" style="font-size: 16px; color: var(--color-text-muted); line-height: 1.6; margin-top: 10px;">Dietro ogni dettaglio del Kinanto c'è la passione e l'impegno di persone vere. Scopri chi si prende cura del tuo soggiorno ogni giorno.</p>
             </div>
-            <div class="staff-grid" id="staff-grid-container"></div>
+            <div class="staff-grid" id="staff-grid-container">
+                <!-- Verrà popolato da JS -->
+            </div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <svg viewBox="0 0 24 24"><path d="M15.5,14H14.71L14.44,13.73C15.41,12.59 16,11.11 16,9.5A6.5,6.5 0 0,0 9.5,3A6.5,6.5 0 0,0 3,9.5A6.5,6.5 0 0,0 9.5,16C11.11,16 12.59,15.41 13.73,14.44L14.44,14.71V15.5L19.5,20.5L21,19L15.5,14M9.5,14C7,14 5,12 5,9.5C5,7 7,5 9.5,5C12,5 14,7 14,9.5C14,12 12,14 9.5,14Z" /></svg>
+            <p id="emptyStateText">Nessun luogo trovato corrispondente ai criteri inseriti.</p>
         </div>
     </div>
 
+    <!-- --- STREAMING_CHUNK:JavaScript Logic Setup... --- -->
     <script>
+        // --- 1. VARIABILI DI STATO E DATI COSTANTI GLOBALI ---
         window.dbReviews = {};
         window.dbExperiences = [];
         window.dbRestaurants = [];
@@ -632,6 +755,7 @@
                 badgeRisto: "🍽️ Ristorazione",
                 badgeRetreat: "🌿 Info Soggiorno",
                 badgeEventi: "📅 Eventi & Tradizioni",
+                badgeServizi: "🛒 Indirizzi Utili",
                 highlightGastro: "✨ Esperienza Gastronomica",
                 sectionRetreat: "🌿 Info & Servizi Kinanto",
                 sectionTerritory: "🗺️ Esplora il Territorio",
@@ -693,7 +817,9 @@
                 dbEsperienzeTableTitle: "Esperienze Kinanto",
                 esperienzeEmptyText: "Nessuna esperienza inserita al momento.",
                 igTitle: "Seguici su Instagram",
-                igDesc: "Condividi i tuoi momenti al Kinanto taggandoci!"
+                igDesc: "Condividi i tuoi momenti al Kinanto taggandoci!",
+                msgTitle: "📢 Avviso dalla Reception",
+                msgGotIt: "Ho capito"
             },
             en: {
                 heroTitle: "Welcome Home",
@@ -716,6 +842,7 @@
                 badgeRisto: "🍽️ Dining",
                 badgeRetreat: "🌿 Useful Info",
                 badgeEventi: "📅 Events & Culture",
+                badgeServizi: "🛒 Useful Addresses",
                 highlightGastro: "✨ Culinary Experience",
                 sectionRetreat: "🌿 Kinanto Info & Services",
                 sectionTerritory: "🗺️ Explore Area",
@@ -777,7 +904,9 @@
                 dbEsperienzeTableTitle: "Kinanto Experiences",
                 esperienzeEmptyText: "No experiences currently scheduled.",
                 igTitle: "Follow us on Instagram",
-                igDesc: "Share your Kinanto moments by tagging us!"
+                igDesc: "Share your Kinanto moments by tagging us!",
+                msgTitle: "📢 Message from Reception",
+                msgGotIt: "Got it"
             }
         };
 
@@ -863,6 +992,55 @@
             }
             if (id === 'sagra-pomodoro') return lang === 'it' ? `Agosto ${currentYear} (Date variabili)` : `August ${currentYear} (Variable dates)`;
             return null;
+        };
+
+        // --- STREAMING_CHUNK:Fetching Local Weather Logic... ---
+        window.fetchWeather = async function() {
+            try {
+                // Coordinate stimate per Ispica, RG, Sicilia
+                const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=36.7856&longitude=14.9075&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Europe%2FRome");
+                const data = await res.json();
+                const daily = data.daily;
+                let html = '';
+                
+                const wCodes = {
+                    0: "☀️", 1: "🌤️", 2: "⛅", 3: "☁️",
+                    45: "🌫️", 48: "🌫️",
+                    51: "🌧️", 53: "🌧️", 55: "🌧️",
+                    61: "🌧️", 63: "🌧️", 65: "🌧️",
+                    71: "🌨️", 73: "🌨️", 75: "🌨️",
+                    95: "⛈️", 96: "⛈️", 99: "⛈️"
+                };
+
+                for(let i=0; i<3; i++) {
+                    let d = new Date(daily.time[i]);
+                    let dayName = "";
+                    if(i===0) dayName = window.currentLang==='it' ? "Oggi" : "Today";
+                    else if(i===1) dayName = window.currentLang==='it' ? "Domani" : "Tomorrow";
+                    else {
+                        dayName = d.toLocaleDateString(window.currentLang==='it' ? 'it-IT' : 'en-US', {weekday: 'short'});
+                        // Capitalize prima lettera del giorno
+                        dayName = dayName.charAt(0).toUpperCase() + dayName.slice(1);
+                    }
+                    let tMax = Math.round(daily.temperature_2m_max[i]);
+                    let tMin = Math.round(daily.temperature_2m_min[i]);
+                    let icon = wCodes[daily.weathercode[i]] || "🌤️";
+                    
+                    html += `<div class="weather-item">📍 Ispica, ${dayName}: <span style="font-size: 15px;">${icon}</span> ${tMax}°/${tMin}°C</div>`;
+                }
+                
+                const ticker = document.getElementById('weather-ticker');
+                const container = document.getElementById('weather-marquee-container');
+                if(ticker && container) {
+                    // Duplichiamo il contenuto per uno scorrimento infinito continuo
+                    ticker.innerHTML = `<div class="weather-marquee-content">${html} ${html} ${html}</div>`;
+                    container.classList.add('show');
+                }
+            } catch(e) {
+                console.error("Errore fetch meteo", e);
+                const container = document.getElementById('weather-marquee-container');
+                if(container) container.classList.remove('show');
+            }
         };
 
         window.setLanguage = function(lang) {
@@ -955,6 +1133,9 @@
             setTxt('emptyReviewsText', dict.reviewsEmpty);
             setTxt('staff-top-title', dict.staffTopTitle);
             setTxt('staff-intro-desc', dict.staffIntroDesc);
+            
+            setTxt('user-msg-title', dict.msgTitle);
+            setTxt('user-msg-btn', dict.msgGotIt);
 
             const adminTitleEl = document.getElementById('admin-modal-title');
             const adminDescEl = document.getElementById('admin-modal-desc');
@@ -968,6 +1149,9 @@
             window.renderAllReviews();
             window.renderStaff();
             window.renderEsperienze();
+            
+            // Aggiorna la lingua del widget meteo
+            window.fetchWeather();
         };
 
         window.triggerAdminMode = function() {
@@ -979,6 +1163,7 @@
                 if(window.isModerator) {
                     window.isModerator = false;
                     localStorage.removeItem('kinanto_admin');
+                    document.getElementById('admin-counter-banner').classList.remove('show');
                     window.showToast(window.staticTranslations[window.currentLang].adminOff);
                     window.renderCards();
                     window.renderAllReviews();
@@ -998,6 +1183,8 @@
                 window.closeAdminModal();
                 window.showToast(window.staticTranslations[window.currentLang].adminOn);
                 document.getElementById('admin-pin-input').value = '';
+                document.getElementById('admin-counter-banner').classList.add('show');
+                if (window.setupVisitorTracking) window.setupVisitorTracking();
                 window.renderCards();
                 window.renderAllReviews();
                 window.renderEsperienze();
@@ -1393,7 +1580,7 @@
                                 <span style="font-size: 12px;">👤 ${r.userName} <span style="font-weight: normal; font-size: 10px; margin-left: 4px; color: var(--color-text-muted);">${rDateStr}</span> ${adminDeleteBtn}</span>
                                 <div style="display: flex; align-items: center; gap: 8px;">
                                     <span style="color: var(--color-secondary); font-size: 12px; letter-spacing: 0.5px;">${rStars}</span>
-                                    <button onclick="window.toggleLike('${loc.locationId}', '${r.userId}')" class="like-btn-action ${isLiked ? 'liked' : 'unliked'}" style="padding: 2px 6px; font-size: 10px; background-color: ${isLiked ? 'var(--color-accent)' : '#ffffff'}; border-radius: 20px; border: 1.5px solid transparent; cursor: pointer;">
+                                    <button onclick="window.toggleLike('${loc.locationId}', '${r.userId}')" class="like-btn-action ${isLiked ? 'liked' : 'unliked'}">
                                         <svg style="width: 10px; height: 10px; fill: currentColor; margin-bottom: 1px;" viewBox="0 0 24 24"><path d="M23 10a2 2 0 0 0-2-2h-6.32l.96-4.57c.02-.1.03-.21.03-.32 0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.58C7.22 7.95 7 8.45 7 9v10a2 2 0 0 0 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05A1.976 1.976 0 0 0 23 12v-2M1 21h4V9H1v12z"/></svg>
                                         ${likeCount}
                                     </button>
@@ -1440,6 +1627,7 @@
             if (!container) return;
             container.innerHTML = '';
             
+            // Unisce i dati statici con quelli caricati da Firebase
             let filteredList = [...window.luoghiData, ...window.dbRestaurants];
             
             if (window.searchQuery.trim() !== '') {
@@ -1643,7 +1831,7 @@
                                         <div class="user-review-stars" style="color: var(--color-primary);">${savedStarsHtml}</div>
                                         <div class="user-review-actions">
                                             <span class="user-review-action-link" onclick="window.toggleReviewForm('${l.id}')">${dict.editReview}</span>
-                                            <span class="user-review-action-link" onclick="window.deleteReview('${l.id}')" style="color: #e05d5d;">${dict.deleteReview}</span>
+                                            <span class="user-review-action-link" onclick="window.openConfirmModal('Vuoi rimuovere la tua recensione?', () => window.deleteReview('${l.id}'))" style="color: #e05d5d;">${dict.deleteReview}</span>
                                         </div>
                                     </div>
                                     <p style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--color-primary); letter-spacing: 0.5px;">👤 ${reviewData.userName || dict.yourReview} <span style="font-weight: normal; text-transform: none; color: var(--color-text-muted);"> - ${reviewDateStr}</span></p>
@@ -1680,7 +1868,7 @@
                         ${l.mapsUrl ? `<a href="${l.mapsUrl}" target="_blank" class="action-btn action-btn-secondary"><svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12,2C15.31,2 18,4.66 18,7.95C18,12.41 12,19 12,19C12,19 6,12.41 6,7.95C6,4.66 8.69,2 12,2M12,6A1.5,1.5 0 1,0 13.5,7.5A1.5,1.5 0 0,0 12,6M20,19C20,20.1 16.41,21 12,21C7.59,21 4,20.1 4,19C4,18.15 6.5,17.43 10,17.15V19.15C7.63,19.38 6,19.78 6,20C6,20.33 8.69,21 12,21C15.31,21 18,20.33 18,20C18,19.78 16.37,19.38 14,19.15V17.15C17.5,17.43 20,18.15 20,19z" /></svg>${window.currentLang === 'it' ? 'Naviga' : 'Navigate'}</a>` : ''}
                         ${l.bookingUrl ? `<a href="${l.bookingUrl}" target="_blank" class="action-btn action-btn-primary" style="${isRetreat ? 'background-color: var(--color-primary);' : ''}"><svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24"><path d="M19 4H18V2H16V4H8V2H6V4H5C3.89 4 3 4.9 3 6V20C3 21.1 3.89 22 5 22H19C20.11 22 21 21.1 21 20V6C21 4.9 20.11 4 19 4M19 20H5V10H19V20M9 14H7V12H9V14M13 14H11V12H13V14M17 14H15V12H17V14M9 17H11V19H9V17M13 18H15V20H13V18z"/></svg>${bookingText}</a>` : ''}
                         ${l.phone ? `<a href="tel:${l.phone}" class="action-btn action-btn-primary"><svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg>${l.category === 'ristorazione' ? (window.currentLang === 'it' ? 'Prenota' : 'Book') : (window.currentLang === 'it' ? 'Chiama' : 'Call')}</a>` : ''}
-                        ${(window.isModerator && l.id.startsWith('dyn_resto_')) ? `<button onclick="window.deleteRestaurant('${l.id}')" class="action-btn" style="background-color: #fff0f0; color: #e05d5d; border: 1px solid #fcd2d2;"><svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24"><path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/></svg>Elimina</button>` : ''}
+                        ${(window.isModerator && l.id.startsWith('dyn_resto_')) ? `<button onclick="window.openConfirmModal('Vuoi davvero eliminare questo ristorante?', () => window.deleteRestaurant('${l.id}'))" class="action-btn" style="background-color: #fff0f0; color: #e05d5d; border: 1px solid #fcd2d2;"><svg style="width: 16px; height: 16px; fill: currentColor;" viewBox="0 0 24 24"><path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/></svg>Elimina</button>` : ''}
                     </div>
                 </div>
             `;
@@ -1911,9 +2099,56 @@
         };
 
         window.deleteRestaurant = function(id) {
-            window.openConfirmModal("Vuoi davvero eliminare definitivamente questo ristorante e tutte le sue recensioni?", () => {
-                if (window.firebaseDeleteRestaurant) window.firebaseDeleteRestaurant(id, "Ristorante eliminato.");
-            });
+            if (confirm("Vuoi davvero eliminare definitivamente questo ristorante e tutte le sue recensioni?")) {
+                if (window.firebaseDeleteRestaurant) {
+                    window.firebaseDeleteRestaurant(id, "Ristorante eliminato.");
+                }
+            }
+        };
+
+        // --- FUNZIONI MODAL AVVISI (ANNUNCI) ---
+        window.openAdminMsgModal = function() {
+            const modal = document.getElementById('adminMsgModal');
+            if(modal) modal.classList.add('show');
+        };
+
+        window.closeAdminMsgModal = function() {
+            const modal = document.getElementById('adminMsgModal');
+            if(modal) modal.classList.remove('show');
+            document.getElementById('admin-msg-it').value = '';
+            document.getElementById('admin-msg-en').value = '';
+        };
+
+        window.closeUserMsgModal = function() {
+            const modal = document.getElementById('userMsgModal');
+            if(modal) modal.classList.remove('show');
+            if (window.currentAnnouncementTimestamp) {
+                localStorage.setItem('kinanto_last_seen_msg', window.currentAnnouncementTimestamp);
+            }
+        };
+
+        window.saveAnnouncement = function() {
+            if (!navigator.onLine) {
+                window.showToast(window.staticTranslations[window.currentLang].offlineMessage);
+                return;
+            }
+            const it = document.getElementById('admin-msg-it').value.trim();
+            const en = document.getElementById('admin-msg-en').value.trim();
+            
+            if(!it) {
+                window.showToast("Inserisci almeno il testo in italiano.");
+                return;
+            }
+            
+            if (window.firebaseSaveAnnouncement) {
+                window.firebaseSaveAnnouncement({it: it, en: en || it});
+            }
+        };
+
+        window.deleteAnnouncement = function() {
+            if (confirm("Vuoi davvero eliminare l'avviso attivo per tutti gli ospiti?")) {
+                if (window.firebaseDeleteAnnouncement) window.firebaseDeleteAnnouncement();
+            }
         };
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -1949,6 +2184,7 @@
         });
     </script>
 
+    <!-- --- STREAMING_CHUNK:Firebase Core Logic and Snyc Modules... --- -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -1986,6 +2222,19 @@
                 onAuthStateChanged(auth, (user) => {
                     if (user) {
                         window.currentUserId = user.uid; 
+                        
+                        // Registrazione Visitatore (Counter Progressivo)
+                        try {
+                            const visitorRef = doc(db, 'artifacts', appId, 'public', 'visitors', user.uid);
+                            getDoc(visitorRef).then(docSnap => {
+                                let visits = 1;
+                                if (docSnap.exists()) {
+                                    visits = (docSnap.data().visits || 0) + 1;
+                                }
+                                setDoc(visitorRef, { lastSeen: Date.now(), visits: visits }, { merge: true });
+                            }).catch(e => console.error("Error updating visits", e));
+                        } catch(e) {}
+
                         const reviewsRef = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
                         onSnapshot(reviewsRef, (snapshot) => {
                             window.dbReviews = {};
@@ -2012,11 +2261,59 @@
                                 window.dbRestaurants.push({ id: doc.id, ...doc.data() });
                             });
                             if (typeof window.renderCards === 'function') window.renderCards();
-                            if (typeof window.setLanguage === 'function') window.setLanguage(window.currentLang); 
+                            if (typeof window.setLanguage === 'function') window.setLanguage(window.currentLang); // Aggiorna i contatori nella home
+                        }, (error) => console.error(error));
+                        
+                        // Sincronizzazione degli Avvisi Pop-up dalla Reception
+                        const annRef = doc(db, 'artifacts', appId, 'public', 'data', 'system', 'announcement');
+                        onSnapshot(annRef, (docSnap) => {
+                            if (docSnap.exists()) {
+                                const data = docSnap.data();
+                                const now = Date.now();
+                                if (data.expiresAt > now) {
+                                    window.currentAnnouncementTimestamp = data.timestamp;
+                                    const lastSeen = localStorage.getItem('kinanto_last_seen_msg');
+                                    // Mostra solo se l'utente non l'ha ancora chiuso
+                                    if (lastSeen != data.timestamp) {
+                                        const msg = data.msg[window.currentLang] || data.msg['it'];
+                                        const textEl = document.getElementById('user-msg-text');
+                                        const modalEl = document.getElementById('userMsgModal');
+                                        if(textEl && modalEl) {
+                                            textEl.innerText = msg;
+                                            modalEl.classList.add('show');
+                                            window.safeVibrate(20);
+                                        }
+                                    }
+                                } else {
+                                    window.currentAnnouncementTimestamp = null;
+                                }
+                            }
                         }, (error) => console.error(error));
                     }
                 });
             };
+
+            window.setupVisitorTracking = function() {
+                try {
+                    const visitorsRef = collection(db, 'artifacts', appId, 'public', 'visitors');
+                    onSnapshot(visitorsRef, (snap) => {
+                        let totalVisits = 0;
+                        snap.forEach(d => {
+                            totalVisits += d.data().visits || 1;
+                        });
+                        const elUnique = document.getElementById('admin-visitor-count');
+                        const elTotal = document.getElementById('admin-total-connections');
+                        if (elUnique) elUnique.innerText = snap.size;
+                        if (elTotal) elTotal.innerText = totalVisits;
+                    }, (error) => console.error(error));
+                } catch(e) {}
+            };
+
+            // Controlla se al caricamento è già moderatore per avviare il tracker
+            if(window.isModerator) {
+                document.getElementById('admin-counter-banner').classList.add('show');
+                setTimeout(() => { if (window.setupVisitorTracking) window.setupVisitorTracking(); }, 2000);
+            }
 
             window.firebaseSaveReview = async function(id, rating, comment, guestName, msgAuthErr, msgSaveErr, msgSuccess) {
                 const currentUser = auth.currentUser;
@@ -2103,27 +2400,33 @@
                     console.error(e);
                 }
             };
-
-            window.firebaseSaveRestaurant = async function(restoData, msgSuccess, msgErr) {
+            
+            // Funzioni Cloud per Avvisi Pop-Up (Solo Admin)
+            window.firebaseSaveAnnouncement = async function(msgObj) {
                 if (!window.isModerator) return;
                 try {
-                    const docId = 'dyn_resto_' + Date.now();
-                    const newRestoRef = doc(db, 'artifacts', appId, 'public', 'data', 'restaurants', docId);
-                    await setDoc(newRestoRef, restoData);
-                    window.showToast(msgSuccess);
-                    window.closeRestoModal();
-                } catch (e) {
-                    window.showToast(msgErr);
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'system', 'announcement');
+                    await setDoc(docRef, {
+                        msg: msgObj,
+                        timestamp: Date.now(),
+                        // Scade esattamente 24 ore dopo l'invio
+                        expiresAt: Date.now() + (24 * 60 * 60 * 1000)
+                    });
+                    window.showToast("Avviso inviato a tutti i dispositivi!");
+                    window.closeAdminMsgModal();
+                } catch(e) {
+                    console.error("Error saving announcement:", e);
+                    window.showToast("Errore durante l'invio.");
                 }
             };
 
-            window.firebaseDeleteRestaurant = async function(restoId, msgSuccess) {
+            window.firebaseDeleteAnnouncement = async function() {
                 if (!window.isModerator) return;
                 try {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'restaurants', restoId));
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reviews', restoId));
-                    window.showToast(msgSuccess);
-                } catch (e) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'system', 'announcement'));
+                    window.showToast("Avviso disattivato.");
+                    window.closeAdminMsgModal();
+                } catch(e) {
                     console.error(e);
                 }
             };
