@@ -2225,7 +2225,7 @@
                         
                         // Registrazione Visitatore (Counter Progressivo)
                         try {
-                            const visitorRef = doc(db, 'artifacts', appId, 'public', 'visitors', user.uid);
+                            const visitorRef = doc(db, 'artifacts', appId, 'public', 'data', 'visitors', user.uid);
                             getDoc(visitorRef).then(docSnap => {
                                 let visits = 1;
                                 if (docSnap.exists()) {
@@ -2295,7 +2295,7 @@
 
             window.setupVisitorTracking = function() {
                 try {
-                    const visitorsRef = collection(db, 'artifacts', appId, 'public', 'visitors');
+                    const visitorsRef = collection(db, 'artifacts', appId, 'public', 'data', 'visitors');
                     onSnapshot(visitorsRef, (snap) => {
                         let totalVisits = 0;
                         snap.forEach(d => {
